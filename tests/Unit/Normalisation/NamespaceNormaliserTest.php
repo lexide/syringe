@@ -274,6 +274,28 @@ class NamespaceNormaliserTest extends TestCase
         $this->assertEmpty($expectedErrors);
     }
 
+    public function testNamespacingAssertions()
+    {
+        $checks = [["assert" => "notEmpty"]];
+        $this->standardTest(
+            [
+                "" => [
+                    "assertions" => [["reference" => "title", "checks" => $checks]]
+                ],
+                "app" => [
+                    "assertions" => [["reference" => "name", "checks" => $checks]]
+                ]
+            ],
+            [
+                "assertions" => [
+                    ["reference" => "title", "checks" => $checks],
+                    ["reference" => "app.name", "checks" => $checks]
+                ],
+                "extensions" => []
+            ]
+        );
+    }
+
     #[DataProvider("extensionsDefinitionsProvider")]
     public function testNamespacingExtensions(
         array $definitions,

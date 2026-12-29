@@ -116,7 +116,7 @@ class NamespaceNormaliser
 
             foreach ($definitions["assertions"] ?? [] as $assertionDefinition) {
                 $assertionDefinition["reference"] = $this->normaliseNamespacedKey($assertionDefinition["reference"], $namespaces, $namespace);
-                $normalisedDefinitions["extensions"][] = $assertionDefinition;
+                $normalisedDefinitions["assertions"][] = $assertionDefinition;
             }
         }
 
